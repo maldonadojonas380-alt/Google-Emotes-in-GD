@@ -1,0 +1,9 @@
+{
+  "geode": "5.9.0",
+  "gd": { "android": "2.2081", "win": "2.2081" },
+  "id": "maldonadojonas3.google-emotes-in-gd",
+  "name": "Google Emotes in GD",
+  "version": "v1.0.0",
+  "developer": "maldonadojonas3",
+  "description": "Escribe emojis de Google en los comentarios."
+}
