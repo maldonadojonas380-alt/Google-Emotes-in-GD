@@ -72,4 +72,36 @@ class $modify(EmojiInput, CCTextInputNode) {
             result = CCTextInputNode::onTextFieldInsertText(sender, buf, 1, key);
         }
         m_allowedChars = allowed;
-        retu
+        return result;
+    }
+};
+
+class $modify(EmojiComment, CommentCell) {
+    void loadFromComment(GJComment* comment) {
+        CommentCell::loadFromComment(comment);
+        if (auto old = this->getChildByID("emoji-row"_spr)) old->removeFromParent();
+        if (!comment) return;
+
+        std::string s = comment->m_commentString;
+        auto row = CCNode::create();
+        row->setID("emoji-row"_spr);
+        row->setPosition({ 180.f, 8.f });
+        int count = 0;
+        size_t start = s.find('~');
+        while (start != std::string::npos && count < 8) {
+            size_t end = s.find('~', start + 1);
+            if (end == std::string::npos) break;
+            std::string code = s.substr(start + 1, end - start - 1);
+            if (code.size() >= 4 && code.find_first_not_of("0123456789abcdef_") == std::string::npos) {
+                auto sprite = LazySprite::create({ 16.f, 16.f }, false);
+                sprite->setAutoResize(true);
+                sprite->setPosition({ count * 18.f, 0.f });
+                sprite->loadFromUrl("https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/72/emoji_u" + code + ".png");
+                row->addChild(sprite);
+                count++;
+                start = s.find('~', end + 1);
+            } else start = end;
+        }
+        if (count) this->addChild(row, 100);
+    }
+};
